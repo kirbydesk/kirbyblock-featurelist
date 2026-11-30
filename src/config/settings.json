@@ -363,6 +363,7 @@
 				"label": "kirbyblock-featurelist.item-icon-align",
 				"options": [
 					"top",
+					"firstline",
 					"center"
 				],
 				"default": "top"

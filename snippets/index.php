@@ -12,6 +12,9 @@ $iconStyle     = $defaults['item-icon-style'] ?? 'plain';
 $iconAlign     = $defaults['item-icon-align'] ?? 'top';
 $offsetAlign   = $defaults['item-offset-align'] ?? 'top';
 $titleStyle    = $defaults['item-title-style'] ?? 'above';
+// the entries' own sizes (Project Wizard: own values for title or text) – the
+// icon on the first line takes its height from them
+$entryOwn      = fn (string $part) => ($defaults['item-entry-' . $part] ?? $defaults['item-entry'] ?? 'global') === 'own' ? 'own' : 'global';
 
 // Custom Background
 pwSnippet::customCss($block);
@@ -55,6 +58,7 @@ if ($items->count() > 0):
 	echo ' data-icon-style="'.$iconStyle.'"';
 	echo ' data-shape="'.($defaults['item-shape'] ?? 'custom').'"';
 	echo ' data-title-style="'.$titleStyle.'"';
+	echo ' data-entry-title="'.$entryOwn('title').'" data-entry-text="'.$entryOwn('text').'"';
 	echo '>'."\n";
 
 	foreach ($items as $item):

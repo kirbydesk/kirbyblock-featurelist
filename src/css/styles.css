@@ -81,6 +81,39 @@ section[data-block="featurelist"] {
 			align-items: center;
 		}
 
+		/* Icon beside the content, centred to its first line: one line looks
+		   centred, several keep the icon at the first (the line: the title's,
+		   or the text's when the title is run-in or missing; the entries'
+		   own sizes when the block has them switched on) */
+		&[data-icon-position="left"][data-icon-align="firstline"] [data-block="item"] {
+			--pwfeaturelist-title-size: var(--item-title-font-size);
+			--pwfeaturelist-title-line: var(--item-title-line-height);
+			--pwfeaturelist-text-size: var(--item-text-font-size);
+			--pwfeaturelist-first-line: calc(var(--pwfeaturelist-text-size) * var(--item-text-line-height));
+			--pwfeaturelist-icon-box: var(--pwfeaturelist-item-icon-size);
+
+			&:has(> div[data-field="content"] > [data-field="heading"]) {
+				--pwfeaturelist-first-line: calc(var(--pwfeaturelist-title-size) * var(--pwfeaturelist-title-line));
+			}
+			div[data-field="icon"] {
+				margin-top: max(0px, (var(--pwfeaturelist-first-line) - var(--pwfeaturelist-icon-box)) / 2);
+				translate: 0 var(--pwfeaturelist-item-icon-offset);
+			}
+			div[data-field="content"] {
+				padding-top: max(0px, (var(--pwfeaturelist-icon-box) - var(--pwfeaturelist-first-line)) / 2);
+			}
+		}
+		&[data-icon-position="left"][data-icon-align="firstline"][data-entry-title="own"] [data-block="item"] {
+			--pwfeaturelist-title-size: var(--pwfeaturelist-item-title-font-size);
+			--pwfeaturelist-title-line: var(--pwfeaturelist-item-title-line-height);
+		}
+		&[data-icon-position="left"][data-icon-align="firstline"][data-entry-text="own"] [data-block="item"] {
+			--pwfeaturelist-text-size: var(--pwfeaturelist-item-text-font-size);
+		}
+		&[data-icon-position="left"][data-icon-align="firstline"][data-icon-style="tile"] [data-block="item"] {
+			--pwfeaturelist-icon-box: calc(var(--pwfeaturelist-item-icon-size) + 2 * var(--pwfeaturelist-item-icon-tile-padding));
+		}
+
 		/* Icon on a coloured tile */
 		&[data-icon-style="tile"] div[data-field="icon"] {
 			padding: var(--pwfeaturelist-item-icon-tile-padding);

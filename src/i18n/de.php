@@ -41,6 +41,7 @@
 	'pw.option.inline' => 'Fließtext',
 	'prw.prop.item-icon-size' => 'Größe',
 	'prw.prop.item-icon-gap' => 'Abstand zum Inhalt',
+	'kirbyblock-featurelist.item-icon-align.firstline' => 'Erste Zeile',
 	'kirbyblock-featurelist.item-icon-align' => 'Ausrichtung',
 	'prw.prop.item-icon-offset' => 'Vertikaler Versatz',
 	'prw.prop.item-icon-tile-padding' => 'Innenabstand',
